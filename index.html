@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOTTO 6/45 - 행운의 번호</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #101828, #243b55);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 24px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #b8c7dc;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.lotto-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.game {
+    background: rgba(255,255,255,0.07);
+    border-radius: 15px;
+    padding: 20px 10px;
+}
+
+.game-title {
+    font-size: 13px;
+    color: #b8c7dc;
+    margin-bottom: 15px;
+}
+
+.numbers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.ball {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #18202c;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: inset -3px -4px 5px rgba(0,0,0,0.15);
+    animation: pop 0.35s ease backwards;
+}
+
+.ball:nth-child(1) { animation-delay: 0.05s; }
+.ball:nth-child(2) { animation-delay: 0.1s; }
+.ball:nth-child(3) { animation-delay: 0.15s; }
+.ball:nth-child(4) { animation-delay: 0.2s; }
+.ball:nth-child(5) { animation-delay: 0.25s; }
+.ball:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.yellow { background: #fbc400; }
+.blue { background: #69c8f2; }
+.red { background: #ff7272; }
+.gray { background: #aaaaaa; }
+.green { background: #b0d840; }
+
+.controls {
+    margin-top: 25px;
+}
+
+select {
+    background: #263b55;
+    color: white;
+    border: 1px solid #60758f;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 18px;
+    cursor: pointer;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fbc400, #ff9800);
+    color: #18202c;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(251,196,0,0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.notice {
+    margin-top: 25px;
+    color: #8fa3bd;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.empty {
+    color: #8fa3bd;
+    padding: 30px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🍀 LOTTO 6/45</h1>
+    <p class="subtitle">오늘의 행운 번호를 확인하세요!</p>
+
+    <div class="lotto-area" id="lottoArea">
+        <div class="empty">
+            버튼을 눌러 행운의 번호를 추천받으세요.
+        </div>
+    </div>
+
+    <div class="controls">
+
+        <select id="gameCount">
+            <option value="1">1게임 추천</option>
+            <option value="2">2게임 추천</option>
+            <option value="3" selected>3게임 추천</option>
+            <option value="4">4게임 추천</option>
+            <option value="5">5게임 추천</option>
+        </select>
+
+        <button onclick="generateLotto()">
+            🎲 행운 번호 추천받기
+        </button>
+
+    </div>
+
+    <p class="notice">
+        로또 6/45 무작위 번호 추천 서비스<br>
+        모든 번호는 독립적으로 무작위 생성되며 당첨을 보장하지 않습니다.
+    </p>
+
+</div>
+
+<script>
+
+function getBallColor(number) {
+    if (number <= 10) return "yellow";
+    if (number <= 20) return "blue";
+    if (number <= 30) return "red";
+    if (number <= 40) return "gray";
+    return "green";
+}
+
+function generateNumbers() {
+    const numbers = [];
+
+    while (numbers.length < 6) {
+        const number = Math.floor(Math.random() * 45) + 1;
+
+        if (!numbers.includes(number)) {
+            numbers.push(number);
+        }
+    }
+
+    return numbers.sort((a, b) => a - b);
+}
+
+function generateLotto() {
+    const count = Number(
+        document.getElementById("gameCount").value
+    );
+
+    const area = document.getElementById("lottoArea");
+
+    area.innerHTML = "";
+
+    for (let i = 1; i <= count; i++) {
+
+        const numbers = generateNumbers();
+
+        const game = document.createElement("div");
+        game.className = "game";
+
+        const title = document.createElement("div");
+        title.className = "game-title";
+        title.textContent = "GAME " + i;
+
+        const numberArea = document.createElement("div");
+        numberArea.className = "numbers";
+
+        numbers.forEach(number => {
+
+            const ball = document.createElement("div");
+
+            ball.className =
+                "ball " + getBallColor(number);
+
+            ball.textContent = number;
+
+            numberArea.appendChild(ball);
+        });
+
+        game.appendChild(title);
+        game.appendChild(numberArea);
+
+        area.appendChild(game);
+    }
+}
+
+</script>
+
+</body>
+</html>
