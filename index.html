@@ -23,6 +23,12 @@
     --toggle-text: #1e293b;
     --toggle-border: #cbd5e1;
     --toggle-hover: #e2e8f0;
+    --divider-color: rgba(24, 32, 44, 0.1);
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --input-focus: #f59e0b;
+    --status-success: #15803d;
+    --status-error: #dc2626;
 }
 
 [data-theme="dark"] {
@@ -41,6 +47,12 @@
     --toggle-text: #f8fafc;
     --toggle-border: rgba(255, 255, 255, 0.2);
     --toggle-hover: rgba(255, 255, 255, 0.18);
+    --divider-color: rgba(255, 255, 255, 0.12);
+    --input-bg: rgba(15, 23, 42, 0.75);
+    --input-border: #475569;
+    --input-focus: #fbc400;
+    --status-success: #4ade80;
+    --status-error: #f87171;
 }
 
 * {
@@ -230,6 +242,110 @@ select {
     color: var(--text-muted);
     padding: 30px 0;
 }
+
+.partnership-section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--divider-color);
+    text-align: left;
+}
+
+.partnership-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.partnership-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.partnership-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--input-focus);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.honeypot {
+    display: none;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--toggle-border);
+    border-radius: 12px;
+    background: var(--toggle-bg);
+    color: var(--toggle-text);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+    background: var(--toggle-hover);
+    transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-status {
+    min-height: 20px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.form-status.success {
+    color: var(--status-success);
+}
+
+.form-status.error {
+    color: var(--status-error);
+}
 </style>
 </head>
 
@@ -273,6 +389,42 @@ select {
         로또 6/45 무작위 번호 추천 서비스<br>
         모든 번호는 독립적으로 무작위 생성되며 당첨을 보장하지 않습니다.
     </p>
+
+    <section class="partnership-section" aria-labelledby="partnershipTitle">
+        <h2 class="partnership-title" id="partnershipTitle">🤝 제휴 문의</h2>
+        <p class="partnership-desc">광고·협업·제휴 관련 문의를 남겨주시면 빠르게 회신드리겠습니다.</p>
+
+        <form
+            id="partnershipForm"
+            class="partnership-form"
+            action="https://formspree.io/f/mgayellg"
+            method="POST"
+        >
+            <input type="hidden" name="_subject" value="[LOTTO 6/45] 새로운 제휴 문의가 도착했습니다">
+            <input type="text" name="_gotcha" class="honeypot" tabindex="-1" autocomplete="off">
+
+            <div class="form-group">
+                <label for="partnerName">이름 / 회사명</label>
+                <input type="text" id="partnerName" name="name" placeholder="홍길동 / OO컴퍼니" required>
+            </div>
+
+            <div class="form-group">
+                <label for="partnerEmail">이메일</label>
+                <input type="email" id="partnerEmail" name="email" placeholder="example@company.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="partnerMessage">제휴 문의 내용</label>
+                <textarea id="partnerMessage" name="message" placeholder="제휴 또는 협업 제안 내용을 간단히 작성해 주세요." required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                📩 제휴 문의 보내기
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+    </section>
 
 </div>
 
@@ -372,6 +524,50 @@ function generateLotto() {
         area.appendChild(game);
     }
 }
+
+const partnershipForm = document.getElementById("partnershipForm");
+const submitBtn = document.getElementById("submitBtn");
+const formStatus = document.getElementById("formStatus");
+
+partnershipForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const actionUrl = partnershipForm.getAttribute("action");
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "전송 중...";
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+
+    try {
+        const response = await fetch(actionUrl, {
+            method: "POST",
+            body: new FormData(partnershipForm),
+            headers: {
+                Accept: "application/json"
+            }
+        });
+
+        if (response.ok) {
+            partnershipForm.reset();
+            formStatus.className = "form-status success";
+            formStatus.textContent = "✅ 제휴 문의가 정상적으로 접수되었습니다. 빠르게 회신드리겠습니다.";
+        } else {
+            const data = await response.json().catch(() => null);
+            const errorMsg = data && data.errors
+                ? data.errors.map(err => err.message).join(", ")
+                : "전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+            formStatus.className = "form-status error";
+            formStatus.textContent = "❌ " + errorMsg;
+        }
+    } catch (error) {
+        formStatus.className = "form-status error";
+        formStatus.textContent = "❌ 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.";
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "📩 제휴 문의 보내기";
+    }
+});
 
 </script>
 
