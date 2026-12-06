@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="로또 6/45 8,145,060분의 1 조합 수학, 등수별 정확한 확률 계산법, 연속번호·과거 번호에 대한 5가지 오해 팩트체크, 장기 구매 확률 시뮬레이터를 제공합니다.">
+<meta name="google-adsense-account" content="ca-pub-9860238921587667">
+<title>로또 6/45 확률·통계 완전 가이드 - LOTTO 6/45 가이드</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9860238921587667"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrapper header-inner">
+        <a href="index.html" class="brand">🍀 LOTTO 6/45 가이드</a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+            <a href="index.html">번호 생성기</a>
+            <a href="guide.html" class="active">확률·통계 가이드</a>
+            <a href="calculator.html">세금 계산기</a>
+            <a href="faq.html">FAQ</a>
+            <a href="about.html">소개</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="테마 전환" aria-pressed="false">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">다크모드</span>
+        </button>
+    </div>
+</header>
+
+<main class="wrapper">
+    <section class="hero">
+        <span class="hero-badge">조합론 · 확률 통계 · 팩트체크</span>
+        <h1>로또 6/45 확률·통계 완전 가이드</h1>
+        <p>막연한 추측이 아닌 정확한 조합 수학으로 로또 6/45의 당첨 확률, 번호 분포의 원리, 그리고 흔히 퍼져 있는 오해들을 명쾌하게 정리했습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="simTitle">
+        <h2 class="section-title" id="simTitle">📈 장기 구매 비용 · 확률 시뮬레이터</h2>
+        <p class="section-subtitle">매주 일정 게임 수를 꾸준히 구매할 때 누적 비용과 1등 당첨 확률, 등수별 평균 기대 횟수를 수학적으로 계산해 볼 수 있습니다.</p>
+
+        <div class="controls-row">
+            <div class="form-group" style="flex:1;min-width:160px;">
+                <label for="weeklyGames">매주 구매 게임 수 (1~100)</label>
+                <input type="number" id="weeklyGames" min="1" max="100" value="5">
+            </div>
+            <div class="form-group" style="flex:1;min-width:160px;">
+                <label for="buyYears">구매 기간 (년, 1~80)</label>
+                <input type="number" id="buyYears" min="1" max="80" value="10">
+            </div>
+            <button type="button" class="btn-primary" style="flex:0 0 auto;min-width:140px;align-self:flex-end;" onclick="runProbabilitySim()">계산하기</button>
+        </div>
+
+        <div class="result-grid" id="simResults">
+            <div class="stat-card">
+                <div class="stat-label">총 구매 게임 수</div>
+                <div class="stat-value" id="simTotalGames">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">총 구매 비용</div>
+                <div class="stat-value" id="simTotalCost">-</div>
+            </div>
+            <div class="stat-card highlight">
+                <div class="stat-label">기간 내 1등 1회 이상 확률</div>
+                <div class="stat-value" id="simFirstProb">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">기대 당첨 횟수 (5등 / 4등)</div>
+                <div class="stat-value" id="simLowExpected">-</div>
+            </div>
+        </div>
+    </section>
+
+    <article class="card prose">
+        <h2>1. 왜 로또 1등 확률은 8,145,060분의 1일까?</h2>
+        <p>로또 6/45는 1부터 45까지의 서로 다른 공 45개 중에서 순서를 고려하지 않고 6개를 뽑는 게임입니다. 고등학교 수학의 조합(Combination) 공식 <code>45C6</code>를 적용하면 전체 가능한 조합의 수가 정확히 산출됩니다.</p>
+        <p><code>45C6 = (45 × 44 × 43 × 42 × 41 × 40) ÷ (6 × 5 × 4 × 3 × 2 × 1) = 8,145,060</code></p>
+        <p>즉, 어떤 6개의 숫자를 고르더라도 내가 고른 조합은 8,145,060가지 경우의 수 중 단 하나입니다. 2등부터 5등까지의 경우의 수도 동일한 조합 공식으로 계산됩니다.</p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>등수</th>
+                        <th>조합 계산식</th>
+                        <th>해당 조합 수</th>
+                        <th>정확한 확률</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1등</strong></td>
+                        <td><code>6C6 × 39C0</code></td>
+                        <td>1</td>
+                        <td>1 / 8,145,060</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2등</strong></td>
+                        <td><code>6C5 × 1C1 × 38C0</code></td>
+                        <td>6</td>
+                        <td>1 / 1,357,510</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3등</strong></td>
+                        <td><code>6C5 × 38C1</code></td>
+                        <td>228</td>
+                        <td>1 / 35,723.95</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4등</strong></td>
+                        <td><code>6C4 × 39C2</code></td>
+                        <td>11,115</td>
+                        <td>1 / 732.80</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5등</strong></td>
+                        <td><code>6C3 × 39C3</code></td>
+                        <td>182,780</td>
+                        <td>1 / 44.56</td>
+                    </tr>
+                    <tr>
+                        <td><strong>낙첨</strong></td>
+                        <td>전체 − 당첨 조합 합계</td>
+                        <td>7,950,930</td>
+                        <td>약 97.62%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>2. 로또 번호에 대한 흔한 오해 5가지 팩트체크</h2>
+
+        <h3>오해 ① "연속된 숫자(예: 14, 15)가 붙어 있는 조합은 잘 안 나온다?"</h3>
+        <p><strong>사실이 아닙니다.</strong> 오히려 정반대에 가깝습니다. 1~45 중 연속된 숫자가 단 한 쌍도 포함되지 않는 조합의 수는 <code>40C6 = 3,838,380</code>개입니다. 따라서 전체 8,145,060개 조합 중 최소 한 쌍 이상의 연속번호가 포함되는 조합은 <code>4,306,680</code>개로 무려 <strong>52.87%</strong>에 달합니다. 실제 추첨에서도 두 회차 중 한 회차 이상에서 연속번호가 등장합니다.</p>
+
+        <h3>오해 ② "오랫동안 안 나온 번호(장기 미출현수)는 이제 나올 때가 됐다?"</h3>
+        <p><strong>도박사의 오류(Gambler's Fallacy)입니다.</strong> 추첨 기계와 공에는 기억력이 없습니다. 어떤 번호가 30주 연속 나오지 않았더라도 이번 주 추첨에서 그 번호가 뽑힐 확률은 여전히 45개 중 6개(약 13.33%)로 다른 모든 번호와 정확히 같습니다.</p>
+
+        <h3>오해 ③ "1, 2, 3, 4, 5, 6 같은 번호는 무작위 번호보다 당첨 확률이 낮다?"</h3>
+        <p><strong>당첨 확률은 완전히 동일합니다.</strong> <code>1, 2, 3, 4, 5, 6</code>이 뽑힐 확률도 정확히 1/8,145,060이며, <code>7, 14, 21, 28, 35, 42</code>나 겉보기에 무작위해 보이는 <code>4, 11, 19, 27, 33, 44</code>의 확률과 100% 같습니다. 다만 1~6이나 생일 조합처럼 많은 사람이 동시에 선택하는 패턴은 만약 1등에 당첨되더라도 <strong>당첨자 수가 많아 1인당 배당금이 크게 줄어드는 단점</strong>은 존재합니다.</p>
+
+        <h3>오해 ④ "자동이 수동보다 1등에 더 잘 당첨된다?"</h3>
+        <p>실제 통계에서 자동 당첨자 비중이 높은 이유는 <strong>전체 판매량 중 자동 구매 비율 자체가 훨씬 높기 때문</strong>입니다. 게임당 당첨 확률은 자동, 수동, 반자동 모두 정확히 1/8,145,060으로 동일합니다. 자동 방식의 실질적인 장점은 사람이 무의식적으로 편중하는 패턴(생일 1~31 편향 등)을 피해 당첨 시 공동 당첨자 중복 위험을 줄여 준다는 점입니다.</p>
+
+        <h3>오해 ⑤ "유료 번호 예측 서비스나 AI 분석을 쓰면 당첨 확률이 올라간다?"</h3>
+        <p>독립 시행으로 진행되는 물리적 추첨에서 과거 회차 데이터로 미래의 무작위 결과를 예측하는 것은 수학적으로 불가능합니다. 통계 데이터는 어디까지나 흥미로운 참고 자료와 분포 이해를 위한 도구일 뿐, 당첨 확률 자체를 높여주는 비법은 존재하지 않습니다.</p>
+
+        <h2>3. 기대값(Expected Value)으로 보는 로또의 구조</h2>
+        <p>로또 6/45는 전체 판매액의 50%가 당첨금으로 배분되고, 나머지 50%는 복권기금(공익사업 지원) 및 운영·판매 수수료로 사용됩니다. 즉, 수학적 기대값 관점에서 1,000원짜리 한 게임의 장기 평균 환급액은 세전 약 500원 수준입니다.</p>
+        <p>이 때문에 로또는 수익을 목표로 하는 투자 수단이 아니라, <strong>소액으로 일주일의 즐거움을 사고 동시에 공익 기금 조성에 참여하는 여가 활동</strong>으로 접근하는 것이 가장 합리적입니다.</p>
+
+        <div class="callout">
+            <strong>다음 단계:</strong> 만약 1~3등에 당첨된다면 세금을 제외하고 실제로 얼마를 받게 될까요? <a href="calculator.html">당첨금 실수령액·세금 계산기</a>에서 2023년 개정 소득세법 기준 실수령액을 바로 확인해 보세요.
+        </div>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-grid">
+            <div>
+                <strong style="color:var(--text-primary);">🍀 LOTTO 6/45 가이드</strong>
+                <p style="margin-top:4px;">공정한 난수 생성과 정확한 확률·세금 정보를 제공하는 독립 정보 사이트</p>
+            </div>
+            <nav class="footer-links" aria-label="하단 메뉴">
+                <a href="index.html">홈</a>
+                <a href="guide.html">확률·통계 가이드</a>
+                <a href="calculator.html">세금 계산기</a>
+                <a href="faq.html">FAQ</a>
+                <a href="about.html">사이트 소개</a>
+                <a href="privacy.html">개인정보처리방침</a>
+                <a href="terms.html">이용약관</a>
+            </nav>
+        </div>
+        <div class="footer-disclaimer">
+            본 사이트는 동행복권 및 복권위원회와 무관한 독립적인 정보·유틸리티 웹사이트입니다. © 2026 LOTTO 6/45 가이드.
+        </div>
+    </div>
+</footer>
+
+<script src="theme.js"></script>
+<script>
+function runProbabilitySim() {
+    const weekly = Math.min(100, Math.max(1, Number(document.getElementById("weeklyGames").value) || 1));
+    const years = Math.min(80, Math.max(1, Number(document.getElementById("buyYears").value) || 1));
+
+    const totalGames = weekly * 52 * years;
+    const totalCost = totalGames * 1000;
+    const pFirst = 1 / 8145060;
+    const atLeastOneFirst = (1 - Math.pow(1 - pFirst, totalGames)) * 100;
+    const expected5th = totalGames * (182780 / 8145060);
+    const expected4th = totalGames * (11115 / 8145060);
+
+    document.getElementById("simTotalGames").textContent = totalGames.toLocaleString("ko-KR") + "게임";
+    document.getElementById("simTotalCost").textContent = totalCost.toLocaleString("ko-KR") + "원";
+    document.getElementById("simFirstProb").textContent = atLeastOneFirst.toFixed(4) + "%";
+    document.getElementById("simLowExpected").textContent = expected5th.toFixed(1) + "회 / " + expected4th.toFixed(2) + "회";
+}
+
+runProbabilitySim();
+</script>
+</body>
+</html>

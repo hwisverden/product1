@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LOTTO 6/45 가이드의 운영 목적, 편집 원칙, 암호학적 난수 생성 기술 및 문의 방법을 안내합니다.">
+<meta name="google-adsense-account" content="ca-pub-9860238921587667">
+<title>사이트 소개 - LOTTO 6/45 가이드</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9860238921587667"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrapper header-inner">
+        <a href="index.html" class="brand">🍀 LOTTO 6/45 가이드</a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+            <a href="index.html">번호 생성기</a>
+            <a href="guide.html">확률·통계 가이드</a>
+            <a href="calculator.html">세금 계산기</a>
+            <a href="faq.html">FAQ</a>
+            <a href="about.html" class="active">소개</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="테마 전환" aria-pressed="false">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">다크모드</span>
+        </button>
+    </div>
+</header>
+
+<main class="wrapper">
+    <section class="hero">
+        <span class="hero-badge">운영 철학 · 투명성 안내</span>
+        <h1>LOTTO 6/45 가이드 소개</h1>
+        <p>과장된 당첨 예측 대신 정확한 수학, 공정한 기술, 그리고 사용자 중심의 깔끔한 도구를 제공합니다.</p>
+    </section>
+
+    <article class="card prose">
+        <h2>왜 이 사이트를 만들었나요?</h2>
+        <p>인터넷에는 "당첨 확률을 높여준다"거나 "특수 패턴을 분석해 준다"며 사용자를 현혹하는 로또 관련 페이지가 많습니다. <strong>LOTTO 6/45 가이드</strong>는 이러한 과장된 마케팅에서 벗어나, 누구나 무료로 공정하게 번호를 생성하고 로또의 수학적 원리와 세금 제도를 정확히 이해할 수 있는 건전한 정보 공간을 목표로 제작되었습니다.</p>
+
+        <h2>핵심 운영 원칙</h2>
+        <ul>
+            <li><strong>정확성과 투명성:</strong> 조합 확률, 당첨금 세율, 수령 절차 등 모든 정보는 대한민국 현행 법령과 수학적 사실에 근거하여 작성하고 정기적으로 검토합니다.</li>
+            <li><strong>편향 없는 공정한 난수 생성:</strong> 모든 번호는 Web Crypto API(<code>crypto.getRandomValues</code>) 기반 기각 샘플링으로 사용자 브라우저 내에서 직접 생성되며, 서버에 저장되거나 조작되지 않습니다.</li>
+            <li><strong>사용자 중심 경험:</strong> 불필요한 팝업이나 과도한 광고 배치로 가독성을 해치지 않으며, 모바일과 데스크톱 어디서나 쾌적하게 이용할 수 있도록 라이트/다크 모드를 기본 지원합니다.</li>
+            <li><strong>건전한 이용 문화 지향:</strong> 복권이 소액의 여가 활동으로 자리 잡을 수 있도록 명확한 확률 안내와 과몰입 예방 정보를 함께 제공합니다.</li>
+        </ul>
+
+        <h2>제공 기능 한눈에 보기</h2>
+        <div class="grid-3" style="margin:16px 0;">
+            <div class="feature-box">
+                <h3>🎲 공정한 번호 생성</h3>
+                <p>고정수·제외수 설정, 실시간 조합 지표(합계·홀짝·고저), 클립보드 복사 및 최근 기록 저장</p>
+            </div>
+            <div class="feature-box">
+                <h3>📊 확률 · 통계 가이드</h3>
+                <p>8,145,060분의 1 조합 수학, 흔한 오해 5가지 팩트체크, 장기 구매 비용·확률 시뮬레이터</p>
+            </div>
+            <div class="feature-box">
+                <h3>💰 세금 · 수령 가이드</h3>
+                <p>현행 200만 원 비과세 및 22%/33% 누진세율 자동 계산기와 등수별 수령 절차 안내</p>
+            </div>
+        </div>
+
+        <h2>문의 및 피드백</h2>
+        <p>콘텐츠의 오탈자나 법령 변경에 따른 수정 요청, 새로운 기능 제안, 제휴 문의가 있으시면 언제든지 <a href="index.html#contact">홈페이지 하단의 문의 폼</a>으로 연락해 주세요. 보내주신 의견은 검토 후 사이트 품질 개선에 적극 반영하겠습니다.</p>
+    </article>
+</main>
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-grid">
+            <div>
+                <strong style="color:var(--text-primary);">🍀 LOTTO 6/45 가이드</strong>
+                <p style="margin-top:4px;">공정한 난수 생성과 정확한 확률·세금 정보를 제공하는 독립 정보 사이트</p>
+            </div>
+            <nav class="footer-links" aria-label="하단 메뉴">
+                <a href="index.html">홈</a>
+                <a href="guide.html">확률·통계 가이드</a>
+                <a href="calculator.html">세금 계산기</a>
+                <a href="faq.html">FAQ</a>
+                <a href="about.html">사이트 소개</a>
+                <a href="privacy.html">개인정보처리방침</a>
+                <a href="terms.html">이용약관</a>
+            </nav>
+        </div>
+        <div class="footer-disclaimer">
+            본 사이트는 동행복권 및 복권위원회와 무관한 독립적인 정보·유틸리티 웹사이트입니다. © 2026 LOTTO 6/45 가이드.
+        </div>
+    </div>
+</footer>
+
+<script src="theme.js"></script>
+</body>
+</html>

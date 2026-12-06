@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="로또 6/45 추첨 시간, 구매 한도, 당첨금 수령 기한, 훼손 복권 처리, 암호학적 난수 생성 원리 등 자주 묻는 질문 12가지를 알기 쉽게 정리했습니다.">
+<meta name="google-adsense-account" content="ca-pub-9860238921587667">
+<title>자주 묻는 질문 (FAQ) - LOTTO 6/45 가이드</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9860238921587667"
+     crossorigin="anonymous"></script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "로또 6/45 추첨 시간과 판매 마감 시간은 언제인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "로또 6/45는 매주 토요일 오후 8시 35분경 MBC 생방송으로 추첨하며, 해당 회차 판매는 토요일 오후 8시에 마감됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "로또 당첨금은 얼마부터 세금을 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2023년 개정 소득세법에 따라 당첨금 200만 원 이하는 비과세이며, 200만 원 초과~3억 원 이하는 22%, 3억 원 초과분은 33%가 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 사이트에서 추천된 번호는 서버에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 번호는 사용자의 브라우저 내부에서만 생성되며 최근 기록 역시 사용자 기기의 localStorage에만 저장되고 외부 서버로 전송되지 않습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="wrapper header-inner">
+        <a href="index.html" class="brand">🍀 LOTTO 6/45 가이드</a>
+        <nav class="site-nav" aria-label="주요 메뉴">
+            <a href="index.html">번호 생성기</a>
+            <a href="guide.html">확률·통계 가이드</a>
+            <a href="calculator.html">세금 계산기</a>
+            <a href="faq.html" class="active">FAQ</a>
+            <a href="about.html">소개</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="테마 전환" aria-pressed="false">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">다크모드</span>
+        </button>
+    </div>
+</header>
+
+<main class="wrapper">
+    <section class="hero">
+        <span class="hero-badge">이용 안내 · 제도 Q&amp;A</span>
+        <h1>자주 묻는 질문 (FAQ)</h1>
+        <p>로또 6/45의 기본 제도부터 세금, 수령 절차, 그리고 본 사이트의 번호 생성 방식까지 가장 많이 묻는 질문 12가지를 정리했습니다.</p>
+    </section>
+
+    <section class="card">
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>Q1. 로또 6/45 추첨 시간과 판매 마감 시간은 언제인가요?</summary>
+                <p>매주 토요일 오후 8시에 해당 회차 판매가 마감되며, 추첨 방송은 매주 토요일 오후 8시 35분경 MBC에서 생방송으로 진행됩니다. 일요일 오전 6시부터 다음 회차 구매가 다시 시작되며, 평일 및 일요일 판매 시간은 오전 6시부터 자정(24시)까지입니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q2. 1인당 로또 구매 한도와 연령 제한이 있나요?</summary>
+                <p>복권 및 복권기금법에 따라 만 19세 미만 청소년은 복권을 구매하거나 당첨금을 수령할 수 없습니다. 오프라인 판매점에서는 1인 1회 10만 원(100게임)까지 구매 가능하며, 공식 인터넷 구매는 회차당 5,000원(5게임)으로 제한됩니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q3. 당첨금은 얼마부터 세금이 부과되나요?</summary>
+                <p>2023년 1월 1일부터 비과세 한도가 기존 5만 원에서 <strong>200만 원</strong>으로 상향되었습니다. 따라서 4등(5만 원), 5등(5,000원)은 물론 당첨금이 200만 원 이하인 3등 당첨금도 세금 없이 전액 수령할 수 있습니다. 200만 원 초과~3억 원 이하는 22%, 3억 원 초과분은 33%의 세율이 적용됩니다. 자세한 계산은 <a href="calculator.html">세금 계산기</a>를 이용해 보세요.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q4. 당첨금을 수령할 수 있는 기한은 얼마나 되나요?</summary>
+                <p>지급 개시일(추첨일 다음 날)로부터 <strong>1년</strong> 이내에 수령해야 합니다. 지급 기한이 지난 미수령 당첨금은 복권기금으로 귀속되어 공익사업에 사용됩니다. 기한 만료일이 주말이나 공휴일인 경우 직후 영업일까지 수령할 수 있습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q5. 2등이나 3등에 당첨되면 동네 농협(지역 농·축협)에서도 받을 수 있나요?</summary>
+                <p>아니요. 2등과 3등 당첨금은 지역 농·축협이 아닌 <strong>NH농협은행(중앙회)</strong> 전국 지점에서만 지급합니다. 1등 당첨금은 서울 중구 NH농협은행 본점에서만 수령할 수 있습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q6. 복권이 찢어지거나 물에 젖었을 때도 당첨금을 받을 수 있나요?</summary>
+                <p>복권 면적의 1/2 이상이 원형 그대로 보존되어 있고, 컴퓨터 단말기에서 바코드나 검증번호를 통해 당첨 사실이 정상적으로 확인된다면 수령 가능합니다. 다만 바코드와 검증번호가 모두 판독 불가능하거나 복권 자체를 분실한 경우에는 당첨금을 지급받을 수 없습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q7. 로또에 당첨되면 다음 해 종합소득세 신고를 해야 하나요?</summary>
+                <p>하지 않아도 됩니다. 복권 당첨금은 분리과세 대상 기타소득으로, 당첨금을 지급받을 때 세금을 원천징수하면 납세 의무가 완전히 종료됩니다. 직장인의 연말정산이나 개인사업자의 종합소득세 합산 대상이 아닙니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q8. 이 사이트의 번호 생성기는 어떤 원리로 작동하나요?</summary>
+                <p>단순한 <code>Math.random()</code> 대신 브라우저의 암호학적 난수 API인 <strong>Web Crypto API(<code>crypto.getRandomValues</code>)</strong>와 기각 샘플링(Rejection Sampling)을 사용해 1부터 45까지 모든 숫자가 수학적으로 완전히 동일한 확률로 선택되도록 구현했습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q9. 고정수와 제외수 기능을 쓰면 당첨 확률이 올라가나요?</summary>
+                <p>고정수·제외수 기능은 사용자가 평소 선호하는 행운의 숫자를 포함하거나 피하고 싶은 숫자를 제외해 조합을 편리하게 구성하도록 돕는 편의 기능입니다. 수학적으로 모든 6개 조합의 당첨 확률은 매 회차 동일(1/8,145,060)하며, 특정 필터가 당첨을 보장하지는 않습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q10. 생성한 번호나 기록이 외부 서버에 저장되나요?</summary>
+                <p>전혀 저장되지 않습니다. 번호 생성과 최근 기록 저장은 전적으로 사용자의 브라우저 내부(<code>localStorage</code>)에서만 동작하며, 운영자나 외부 서버로 번호 정보가 전송되지 않습니다. 언제든 '기록 비우기' 버튼으로 삭제할 수 있습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q11. 자동 번호와 수동 번호 중 어느 쪽이 더 유리한가요?</summary>
+                <p>1게임당 당첨 확률은 자동과 수동이 완벽히 동일합니다. 다만 수동 선택은 생일(1~31)이나 특정 패턴에 번호가 몰리는 경향이 있어, 만약 1등에 당첨되었을 때 공동 당첨자가 많아 1인당 당첨금이 줄어들 가능성이 상대적으로 높습니다. 자세한 내용은 <a href="guide.html">확률·통계 가이드</a>에서 확인하실 수 있습니다.</p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Q12. 사이트 오류 제보나 제휴 문의는 어디로 하면 되나요?</summary>
+                <p>홈페이지 하단의 <a href="index.html#contact">제휴 및 일반 문의 폼</a>을 통해 이름, 이메일, 문의 내용을 남겨주시면 확인 후 회신드립니다.</p>
+            </details>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrapper">
+        <div class="footer-grid">
+            <div>
+                <strong style="color:var(--text-primary);">🍀 LOTTO 6/45 가이드</strong>
+                <p style="margin-top:4px;">공정한 난수 생성과 정확한 확률·세금 정보를 제공하는 독립 정보 사이트</p>
+            </div>
+            <nav class="footer-links" aria-label="하단 메뉴">
+                <a href="index.html">홈</a>
+                <a href="guide.html">확률·통계 가이드</a>
+                <a href="calculator.html">세금 계산기</a>
+                <a href="faq.html">FAQ</a>
+                <a href="about.html">사이트 소개</a>
+                <a href="privacy.html">개인정보처리방침</a>
+                <a href="terms.html">이용약관</a>
+            </nav>
+        </div>
+        <div class="footer-disclaimer">
+            본 사이트는 동행복권 및 복권위원회와 무관한 독립적인 정보·유틸리티 웹사이트입니다. © 2026 LOTTO 6/45 가이드.
+        </div>
+    </div>
+</footer>
+
+<script src="theme.js"></script>
+</body>
+</html>
