@@ -8,6 +8,7 @@
 
 <style>
 :root {
+    color-scheme: light;
     --bg-gradient: linear-gradient(135deg, #f3f6fb, #dfe7f3);
     --text-primary: #18202c;
     --text-secondary: #52637a;
@@ -32,6 +33,7 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     --bg-gradient: linear-gradient(135deg, #0b1120, #1e293b);
     --text-primary: #f8fafc;
     --text-secondary: #b8c7dc;
@@ -346,6 +348,42 @@ select {
 .form-status.error {
     color: var(--status-error);
 }
+
+.comments-section {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--divider-color);
+    text-align: left;
+}
+
+.comments-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.comments-desc {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#disqus_thread {
+    min-height: 120px;
+}
+
+.comments-noscript {
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.comments-noscript a {
+    color: var(--input-focus);
+}
 </style>
 </head>
 
@@ -426,6 +464,17 @@ select {
         </form>
     </section>
 
+    <section class="comments-section" aria-labelledby="commentsTitle">
+        <h2 class="comments-title" id="commentsTitle">💬 댓글</h2>
+        <p class="comments-desc">당첨 기원 메시지나 자유로운 의견을 남겨보세요!</p>
+        <div id="disqus_thread"></div>
+        <noscript>
+            <p class="comments-noscript">
+                Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+            </p>
+        </noscript>
+    </section>
+
 </div>
 
 <script>
@@ -450,6 +499,12 @@ function toggleTheme() {
         localStorage.setItem("theme", nextTheme);
     } catch (e) {}
     applyTheme(nextTheme);
+    if (window.DISQUS) {
+        window.DISQUS.reset({
+            reload: true,
+            config: disqus_config
+        });
+    }
 }
 
 (function initTheme() {
@@ -568,6 +623,20 @@ partnershipForm.addEventListener("submit", async function (event) {
         submitBtn.textContent = "📩 제휴 문의 보내기";
     }
 });
+
+var disqus_config = function () {
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        this.page.url = window.location.origin + window.location.pathname;
+    }
+    this.page.identifier = "lotto-645-home";
+};
+
+(function () {
+    var d = document, s = d.createElement("script");
+    s.src = "https://product1-6.disqus.com/embed.js";
+    s.setAttribute("data-timestamp", +new Date());
+    (d.head || d.body).appendChild(s);
+})();
 
 </script>
 
